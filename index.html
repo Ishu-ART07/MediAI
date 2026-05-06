@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediAI - AI Health Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">🏥</span>
+                <h1>MediAI</h1>
+            </div>
+            <p class="tagline">Your Personal AI Health Assistant</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Input Section -->
+            <section class="input-section" id="inputSection">
+                <div class="form-container">
+                    <h2>Health Assessment Form</h2>
+                    <form id="healthForm">
+                        <!-- Name Input -->
+                        <div class="form-group">
+                            <label for="name">Name *</label>
+                            <input 
+                                type="text" 
+                                id="name" 
+                                placeholder="Enter your full name" 
+                                required
+                            >
+                        </div>
+
+                        <!-- Age Input -->
+                        <div class="form-group">
+                            <label for="age">Age *</label>
+                            <input 
+                                type="number" 
+                                id="age" 
+                                placeholder="Enter your age" 
+                                min="1" 
+                                max="120" 
+                                required
+                            >
+                        </div>
+
+                        <!-- Symptoms Input -->
+                        <div class="form-group">
+                            <label for="symptoms">Describe Your Symptoms or Problems *</label>
+                            <textarea 
+                                id="symptoms" 
+                                placeholder="Describe the symptoms or health problems you are experiencing (e.g., headache, fever, chest pain, etc.)"
+                                rows="5"
+                                required
+                            ></textarea>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="btn-submit">Get Health Assessment</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <div class="results-container">
+                    <button class="btn-back" onclick="goBack()">← Back to Form</button>
+                    
+                    <div class="greeting">
+                        <h2>Hello, <span id="displayName"></span>! 👋</h2>
+                        <p>Based on your information, here is my assessment:</p>
+                    </div>
+
+                    <!-- Assessment Results Table -->
+                    <table class="results-table">
+                        <thead>
+                            <tr>
+                                <th>Assessment Criteria</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Your Name</strong></td>
+                                <td id="tableDisplayName"></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Your Age</strong></td>
+                                <td id="tableDisplayAge"></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Reported Symptoms</strong></td>
+                                <td id="tableDisplaySymptoms"></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Possible Conditions</strong></td>
+                                <td id="possibleConditions"></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Recommended Actions</strong></td>
+                                <td id="recommendedActions"></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Urgency Level</strong></td>
+                                <td id="urgencyLevel"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <!-- Important Notice -->
+                    <div class="notice">
+                        <h3>⚠️ Important Notice</h3>
+                        <p>
+                            This assessment is provided by MediAI for informational purposes only and is not a substitute for professional medical advice. 
+                            Please consult with a qualified healthcare professional for accurate diagnosis and treatment.
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 MediAI - Your AI Health Assistant. Always consult a doctor for medical concerns.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
