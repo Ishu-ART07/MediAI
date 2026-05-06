@@ -3,129 +3,142 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MediAI - AI Health Assistant</title>
+    <title>MediAI - AI Health Assistant & Todo Manager</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="container">
-        <!-- Header -->
-        <header class="header">
-            <div class="logo">
-                <span class="logo-icon">🏥</span>
+    <div class="glass-container">
+        <!-- Navigation Bar -->
+        <nav class="navbar">
+            <div class="nav-logo">
+                <span class="nav-icon">🏥</span>
                 <h1>MediAI</h1>
             </div>
-            <p class="tagline">Your Personal AI Health Assistant</p>
-        </header>
+            <div class="nav-menu">
+                <button class="nav-btn active" data-tab="health">🩺 Health Assistant</button>
+                <button class="nav-btn" data-tab="todo">✓ Todo List</button>
+                <button class="nav-btn" data-tab="chat">💬 Health Chat</button>
+            </div>
+        </nav>
 
-        <!-- Main Content -->
-        <main class="main-content">
-            <!-- Input Section -->
-            <section class="input-section" id="inputSection">
-                <div class="form-container">
-                    <h2>Health Assessment Form</h2>
+        <!-- Main Container -->
+        <div class="main-container">
+            <!-- Health Assessment Tab -->
+            <section class="tab-content active" id="health-tab">
+                <div class="glass-card">
+                    <h2>🩺 Health Assessment</h2>
                     <form id="healthForm">
-                        <!-- Name Input -->
                         <div class="form-group">
                             <label for="name">Name *</label>
-                            <input 
-                                type="text" 
-                                id="name" 
-                                placeholder="Enter your full name" 
-                                required
-                            >
+                            <input type="text" id="name" placeholder="Enter your full name" required>
                         </div>
 
-                        <!-- Age Input -->
                         <div class="form-group">
                             <label for="age">Age *</label>
-                            <input 
-                                type="number" 
-                                id="age" 
-                                placeholder="Enter your age" 
-                                min="1" 
-                                max="120" 
-                                required
-                            >
+                            <input type="number" id="age" placeholder="Enter your age" min="1" max="120" required>
                         </div>
 
-                        <!-- Symptoms Input -->
                         <div class="form-group">
                             <label for="symptoms">Describe Your Symptoms or Problems *</label>
-                            <textarea 
-                                id="symptoms" 
-                                placeholder="Describe the symptoms or health problems you are experiencing (e.g., headache, fever, chest pain, etc.)"
-                                rows="5"
-                                required
-                            ></textarea>
+                            <textarea id="symptoms" placeholder="Describe your symptoms..." rows="5" required></textarea>
                         </div>
 
-                        <!-- Submit Button -->
-                        <button type="submit" class="btn-submit">Get Health Assessment</button>
+                        <button type="submit" class="btn-primary">Get Health Assessment</button>
                     </form>
                 </div>
-            </section>
 
-            <!-- Results Section -->
-            <section class="results-section" id="resultsSection" style="display: none;">
-                <div class="results-container">
-                    <button class="btn-back" onclick="goBack()">← Back to Form</button>
-                    
-                    <div class="greeting">
-                        <h2>Hello, <span id="displayName"></span>! 👋</h2>
+                <!-- Results Section -->
+                <div id="resultsSection" style="display: none;">
+                    <button class="btn-secondary" onclick="goBack()">← Back to Form</button>
+                    <div class="glass-card results-card">
+                        <h3>Hello, <span id="displayName"></span>! 👋</h3>
                         <p>Based on your information, here is my assessment:</p>
-                    </div>
 
-                    <!-- Assessment Results Table -->
-                    <table class="results-table">
-                        <thead>
-                            <tr>
-                                <th>Assessment Criteria</th>
-                                <th>Details</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><strong>Your Name</strong></td>
-                                <td id="tableDisplayName"></td>
-                            </tr>
-                            <tr>
-                                <td><strong>Your Age</strong></td>
-                                <td id="tableDisplayAge"></td>
-                            </tr>
-                            <tr>
-                                <td><strong>Reported Symptoms</strong></td>
-                                <td id="tableDisplaySymptoms"></td>
-                            </tr>
-                            <tr>
-                                <td><strong>Possible Conditions</strong></td>
-                                <td id="possibleConditions"></td>
-                            </tr>
-                            <tr>
-                                <td><strong>Recommended Actions</strong></td>
-                                <td id="recommendedActions"></td>
-                            </tr>
-                            <tr>
-                                <td><strong>Urgency Level</strong></td>
-                                <td id="urgencyLevel"></td>
-                            </tr>
-                        </tbody>
-                    </table>
+                        <table class="results-table">
+                            <thead>
+                                <tr>
+                                    <th>Assessment Criteria</th>
+                                    <th>Details</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Your Name</strong></td>
+                                    <td id="tableDisplayName"></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Your Age</strong></td>
+                                    <td id="tableDisplayAge"></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Reported Symptoms</strong></td>
+                                    <td id="tableDisplaySymptoms"></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Possible Conditions</strong></td>
+                                    <td id="possibleConditions"></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Recommended Actions</strong></td>
+                                    <td id="recommendedActions"></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Urgency Level</strong></td>
+                                    <td id="urgencyLevel"></td>
+                                </tr>
+                            </tbody>
+                        </table>
 
-                    <!-- Important Notice -->
-                    <div class="notice">
-                        <h3>⚠️ Important Notice</h3>
-                        <p>
-                            This assessment is provided by MediAI for informational purposes only and is not a substitute for professional medical advice. 
-                            Please consult with a qualified healthcare professional for accurate diagnosis and treatment.
-                        </p>
+                        <div class="notice">
+                            <h4>⚠️ Important Notice</h4>
+                            <p>This assessment is for informational purposes only and is NOT a substitute for professional medical advice.</p>
+                        </div>
                     </div>
                 </div>
             </section>
-        </main>
+
+            <!-- Todo List Tab -->
+            <section class="tab-content" id="todo-tab">
+                <div class="glass-card">
+                    <h2>✓ My Todo List</h2>
+                    <div class="todo-input-container">
+                        <input type="text" id="todoInput" placeholder="Add a new task..." class="todo-input">
+                        <button id="addBtn" class="btn-primary">+ Add Task</button>
+                    </div>
+                    <div class="todo-filters">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="active">Active</button>
+                        <button class="filter-btn" data-filter="completed">Completed</button>
+                    </div>
+                    <ul id="todoList" class="todo-list"></ul>
+                    <div class="todo-stats">
+                        <span>Total: <strong id="totalTodos">0</strong></span>
+                        <span>Completed: <strong id="completedTodos">0</strong></span>
+                        <button id="clearBtn" class="btn-danger">Clear Completed</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Health Chat Tab -->
+            <section class="tab-content" id="chat-tab">
+                <div class="glass-card">
+                    <h2>💬 Health Chat Support</h2>
+                    <p class="chat-intro">Ask any health-related questions and get instant AI-powered responses!</p>
+                    
+                    <div class="chat-container">
+                        <div id="chatMessages" class="chat-messages"></div>
+                        <div class="chat-input-container">
+                            <input type="text" id="chatInput" placeholder="Ask a health question..." class="chat-input">
+                            <button id="sendBtn" class="btn-primary">Send</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
 
         <!-- Footer -->
         <footer class="footer">
-            <p>&copy; 2026 MediAI - Your AI Health Assistant. Always consult a doctor for medical concerns.</p>
+            <p>&copy; 2026 MediAI - Your AI Health Assistant & Todo Manager. Always consult a doctor for medical concerns.</p>
         </footer>
     </div>
 
